@@ -24,6 +24,14 @@ class ReportPrinterTest {
     }
 
     @Test
+    void jsonFormat() {
+        String result = new ReportPrinter().print(stations, "json");
+        assertTrue(result.contains("\"name\":\"Речица\""));
+        assertTrue(result.contains("\"type\":\"FREIGHT\""));
+        assertTrue(result.contains("\"tracks\":8"));
+    }
+
+    @Test
     void unknownFormat() {
         assertThrows(IllegalArgumentException.class, () -> new ReportPrinter().print(stations, "pdf"));
     }
